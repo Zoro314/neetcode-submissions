@@ -1,0 +1,24 @@
+// Definition for a pair.
+// type Pair struct {
+//     Key   int
+//     Value string
+// }
+
+func insertionSort(pairs []Pair) [][]Pair {
+
+	res := make([][]Pair, 0)
+
+	if len(pairs) == 0 {
+		return res
+	}
+
+	for i := 0; i < len(pairs); i++ {
+		for j := i; j > 0 && pairs[j].Key < pairs[j-1].Key; j-- {
+			pairs[j], pairs[j-1] = pairs[j-1], pairs[j]
+		}
+		snapshot := make([]Pair, len(pairs))
+		copy(snapshot, pairs)
+		res = append(res, snapshot)
+	}
+	return res
+}
