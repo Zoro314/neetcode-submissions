@@ -1,0 +1,56 @@
+/**
+ * Definition for a binary tree node.
+ * type TreeNode struct {
+ *     Val int
+ *     Left *TreeNode
+ *     Right *TreeNode
+ * }
+ */
+ 
+func deleteNode(root *TreeNode, key int) *TreeNode {
+
+	if root == nil {
+		return root
+	}
+
+	if root.Val == key {
+		// case 1 - no children
+		if root.Left == nil && root.Right == nil {
+			return nil // node deleted.
+		}
+
+		// case 2 - 1 children
+		if root.Left != nil && root.Right == nil {
+			return root.Left
+		} else if root.Right != nil && root.Left == nil {
+			return root.Right
+		}
+
+		// case 3 = 2 children
+		// return the inorder successor - in-order successor is the left-most node in the right subtree of the target node
+		parent := root
+		cur := root.Right
+		for cur.Left != nil {
+			parent = cur
+			cur = cur.Left
+		}
+
+		root.Val = cur.Val
+		if parent.Left == cur {
+			parent.Left = cur.Right
+		} else {
+			parent.Right = cur.Right
+		}
+
+		return root	
+	}
+	
+	if key < root.Val {
+		root.Left = deleteNode(root.Left, key)
+	} else {
+		// using parent based pointer adjustments is tricky, return assignments are simpler
+		root.Right = deleteNode(root.Right, key)
+	}
+
+	return root
+}
